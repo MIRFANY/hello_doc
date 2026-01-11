@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: hello-doc-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ./backend:/app
+      - /app/node_modules
+    # Uncomment for development with auto-restart
+    # command: npm run dev
+    # uncomment above to use nodemon for hot reload
+
+  frontend:
+    build: ./frontend
+    container_name: hello-doc-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    # Optional: watch for frontend changes
+    volumes:
+      - ./frontend:/usr/share/nginx/html
+
+  # Optional: Add a database
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: hello-doc-db
+  #   environment:
+  #     POSTGRES_USER: admin
+  #     POSTGRES_PASSWORD: password
+  #     POSTGRES_DB: hello_doc
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #
+  # volumes:
+  #   postgres_data:
